@@ -2,7 +2,9 @@ import { CustomChip, UnderLineText } from "@/constant/CommonFunction";
 import { PortfolioContext } from "@/context/PortfolioContext";
 import Image from "next/image";
 import { useContext } from "react";
-import { FcNext } from "react-icons/fc";
+// import { FcNext } from "react-icons/fc";
+import Reveal from "../ui/Reveal";
+import TiltCard from "../ui/TiltCard";
 
 
 const About = () => {
@@ -16,74 +18,71 @@ const About = () => {
     { label: 'City', value: city },
     { label: 'Age', value: '27' },
     { label: 'Degree', value: degree },
-    { label: 'Email', value: email },
-    { label: 'Freelance', value: freelance },
+    { label: 'Email', value: email,href: email ? `mailto:${email}` : undefined },
+    { label: 'Freelance', value: freelance, highlight: true },
   ]
 
   return (
-    <section id='about' className="px-4">
+    <section id='about' className="mx-auto w-full max-w-6xl px-5 py-20 md:px-8 md:py-28">
       <UnderLineText text="About" />
 
-      <div className="flex flex-col md:flex-row items-center md:items-start gap-8">
-        <div className="w-full md:w-1/3 flex justify-center group">
-          <Image
-            width={300}
-            height={300}
-            src="/image/about.png"
-            alt="About"
-            className="rounded-lg shadow-lg object-contain w-full max-w-[300px] h-auto transition-transform duration-300 group-hover:scale-105"
-          />
-        </div>
-
-        <div className="w-full md:w-2/3">
-          <h2 className="text-xl md:text-2xl font-bold mb-6 text-center md:text-left">
-            {role}
-          </h2>
-
-          <div className="flex flex-col sm:flex-row justify-between gap-6">
-            <div className="w-full sm:w-1/2">
-              <ul>
-                {(about || []).slice(0, 4).map((value, index) => (
-                  <li key={index} className="mb-3 flex items-center gap-1 text-base">
-                    <FcNext />
-                    <strong>{value.label}:</strong>
-                    <span className="text-[12px] !leading-4">{value.value}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="w-full sm:w-1/2">
-              <ul>
-                {(about || []).slice(4, 8).map((value, index) => (
-                  <li key={index} className="mb-3 flex items-center gap-1 text-base">
-                    <FcNext />
-                    <strong>{value.label}:</strong>
-                    <span className="text-[12px] !leading-4">{value.value}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+      <div className="grid items-start gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+        <Reveal x={-24} className="mx-auto w-full max-w-[340px]">
+          <div className="relative">
+            <div aria-hidden className="absolute -inset-3 -z-10 rotate-3 rounded-[28px] bg-gradient-to-br from-brand/40 to-brand2/40 blur-sm" />
+            <TiltCard className="rounded-3xl" max={8}>
+              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-3xl border border-line bg-surface shadow-2xl">
+                <Image
+                  src="/image/image.png"
+                  alt="About"
+                  fill
+                  sizes="(max-width: 1024px) 340px, 340px"
+                  className="object-cover object-top"
+                />
+              </div>
+            </TiltCard>
           </div>
-          
-          <p className="text-[13px] mt-6 text-justify">
-            {aboutme}
-          </p>
-          <div className="flex md:gap-3 gap-1 items-center flex-wrap mt-6">
-            <h1 className="text-[18px] font-bold">
-            Languages:
-            </h1>
-            {
-              (languages || []).map((language) => {
-                return (
-                  <CustomChip key={language} label={language} />
-                )
-              })
-            }
+        </Reveal>
+
+        <Reveal delay={0.1}>
+          <p className="font-mono text-sm font-medium text-brand">{role}</p>
+          <p className="mt-4 text-[15px] leading-7 text-muted">{aboutme}</p>
+
+          <dl className="mt-8 grid gap-3 sm:grid-cols-2">
+            {about.map((value) => (
+              <div
+                key={value.label}
+                className="rounded-2xl border border-line bg-surface/60 px-4 py-3 backdrop-blur transition hover:border-brand/60"
+              >
+                <dt className="text-[11px] font-semibold uppercase tracking-wider text-muted">{value.label}</dt>
+                <dd className="mt-1 break-words text-sm font-medium text-ink">
+                  {value.highlight && (
+                    <span aria-hidden className="mr-2 inline-block h-2 w-2 rounded-full bg-emerald-500 align-middle" />
+                  )}
+                  {value.href ? (
+                    <a
+                      href={value.href}
+                      {...(value.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      className="transition hover:text-brand"
+                    >
+                      {value.value}
+                    </a>
+                  ) : (
+                    value.value
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          <div className="mt-8 flex flex-wrap items-center gap-2.5">
+            <h3 className="mr-1 text-base font-bold text-ink">Languages:</h3>
+            {(languages || []).map((language) => (
+              <CustomChip key={language} label={language} />
+            ))}
           </div>
-        </div>
+        </Reveal>
       </div>
-      
     </section>
   )
 }

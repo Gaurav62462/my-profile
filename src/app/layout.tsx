@@ -1,8 +1,7 @@
 'use client'
-import { PortfolioContext } from "@/context/PortfolioContext";
 import "./globals.css";
-import resumeData from "@/constant/resumeData";
 import MetadataLayout from "./metaDataLayout";
+import Providers from "@/components/Providers";
 
 export default function RootLayout({
   children,
@@ -12,9 +11,9 @@ export default function RootLayout({
 
   return (
     <MetadataLayout>
-      <PortfolioContext.Provider value={resumeData}>
+      <Providers>
         {children}
-      </PortfolioContext.Provider>
+      </Providers>
       </MetadataLayout>
   );
 }

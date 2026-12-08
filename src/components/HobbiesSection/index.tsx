@@ -50,6 +50,7 @@ export default function HobbiesSection() {
                   alt={trip.label}
                   width={600}
                   height={400}
+                  loading="lazy"
                   className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105"
                 />
                 <div className="absolute bottom-0 left-0 right-0 bg-black/60 text-white p-2">
@@ -69,6 +70,7 @@ export default function HobbiesSection() {
                   alt={friend.label}
                   width={600}
                   height={400}
+                  loading="lazy"
                   className="w-full h-auto object-cover"
                 />
                 <div className="absolute bottom-0 left-0 right-0 bg-black/60 text-white p-2">

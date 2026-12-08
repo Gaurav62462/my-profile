@@ -2,10 +2,107 @@
 @tailwind components;
 @tailwind utilities;
 
-* {
+/* ---------- Theme tokens (space-separated RGB so Tailwind can add alpha) ---------- */
+:root {
+  --canvas: 248 250 252;
+  --surface: 255 255 255;
+  --ink: 15 23 42;
+  --muted: 100 116 139;
+  --line: 226 232 240;
+  --brand: 14 148 214;
+  --brand-2: 99 102 241;
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  color-scheme: light;
+}
+
+.dark {
+  --canvas: 7 11 20;
+  --surface: 15 23 42;
+  --ink: 226 232 240;
+  --muted: 148 163 184;
+  --line: 30 41 59;
+  --brand: 97 182 229;
+  --brand-2: 129 140 248;
+  --background: #070b14;
+  --foreground: #e2e8f0;
+  color-scheme: dark;
+}
+
+html {
   scroll-behavior: smooth;
 }
 
 body {
-  font-family: monospace;
+  background-color: rgb(var(--canvas));
+  color: rgb(var(--ink));
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgb(var(--brand) / 0.3);
+}
+
+/* Offset anchor jumps so the floating navbar never covers a section title */
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* ---------- Reusable pieces ---------- */
+.glass {
+  background-color: rgb(var(--surface) / 0.65);
+  border: 1px solid rgb(var(--line) / 0.9);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 40px -18px rgb(15 23 42 / 0.25);
+}
+
+.dark .glass {
+  background-color: rgb(var(--surface) / 0.55);
+  border-color: rgb(255 255 255 / 0.08);
+  box-shadow: 0 18px 50px -20px rgb(0 0 0 / 0.7);
+}
+
+.text-gradient {
+  background-image: linear-gradient(110deg, rgb(var(--brand)), rgb(var(--brand-2)) 60%, rgb(var(--brand)));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(800px 500px at 10% -5%, rgb(var(--brand) / 0.14), transparent 60%),
+    radial-gradient(700px 500px at 100% 30%, rgb(var(--brand-2) / 0.12), transparent 60%),
+    radial-gradient(600px 400px at 0% 100%, rgb(var(--brand) / 0.08), transparent 60%);
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgb(var(--line) / 0.5) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--line) / 0.5) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+}
+
+/* Respect users who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

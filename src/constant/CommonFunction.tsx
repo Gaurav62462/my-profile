@@ -10,12 +10,12 @@ export const UnderLineText = ({text,className}:UnderLineTextProps) =>{
 
 export const Divider = () =>{
   return(
-      <hr className="h-px my-8 border-0 bg-[#e7e2e2]"></hr>
+      <div aria-hidden className="mx-auto h-px w-full max-w-6xl bg-gradient-to-r from-transparent via-line to-transparent"></div>
   )
 }
 
 export const CustomChip = ({label}:ChipProps) =>{
   return(
-  <div className="cursor-pointer text-[12px] py-[7px] md:px-[20px] px-[10px] flex items-center justify-center rounded-[30px] bg-blue_200 text-white transition-all duration-300 hover:scale-110">{label}</div>
+  <div className="cursor-default select-none rounded-full border border-line bg-surface/70 px-3.5 py-1.5 text-[12px] font-medium text-ink backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-brand hover:text-brand hover:shadow-[0_6px_20px_-8px_rgb(var(--brand)/0.6)] md:px-4">{label}</div>
   )
 }

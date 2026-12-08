@@ -15,9 +15,13 @@ export default function WaveHeart() {
     setShowWave(false);
     setShowHeart(true);
 
+    try{
         await fetch("/api/wave-clicker", {
         method: "POST"
       });
+    } catch (err) {
+      console.error('Wave request failed:', err);
+    }
 
     setTimeout(() => {
       setShowHeart(false);

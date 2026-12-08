@@ -3,6 +3,7 @@
 import About from "@/components/About";
 import WavePopup from "@/components/CheckVisiter";
 import Contact from "@/components/Contact";
+import Footer from "@/components/Footer";
 // import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 // import HobbiesSection from "@/components/HobbiesSection";
@@ -10,6 +11,7 @@ import HomeMine from "@/components/Home";
 import Projects from "@/components/Projects";
 import Resume from "@/components/Resume";
 import Skills from "@/components/Skills";
+import ScrollProgress from "@/components/ui/ScrollProgress";
 // import TestComponent from "@/components/TestComponent";
 import { Divider } from "@/constant/CommonFunction";
 import { useCheckVisitor } from "@/hooks/useCheckVisitor";
@@ -31,29 +33,14 @@ export default function Home() {
       console.error('Error during init:', err);
     }
 
-  }, []);
-
-
-  //   const callApi = async () => {
-  //   try {
-  //     const response = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/users`);
-  // const data = await response.json();
-  // console.log('data data:', data);
-  // return data;
-  //   } catch (error) {
-  //     console.error(error);
-  //   }
-  //   }
-
-  //   useEffect(() => {
-  //       callApi();
-  //   }, []);
-
+  }, [checkVisiter]);
 
   return (
-    <div className="flex h-screen">
+    <div className="relative min-h-screen overflow-x-clip">
+      <div aria-hidden className="ambient" />
+        <ScrollProgress />
       <Header />
-      <div className="flex-1 overflow-y-auto">
+       <main>
         <HomeMine />
         <WavePopup />
         <Divider />
@@ -67,11 +54,10 @@ export default function Home() {
         <Divider />
         <Contact />
         {/* <HobbiesSection /> */}
-        {/* <Divider /> */}
         {/* <Footer /> */}
         {/* <TestComponent /> */}
-        <div className="pt-10" />
-      </div>
+      </main>
+      <Footer />
     </div>
   );
 }

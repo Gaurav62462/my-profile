@@ -118,3 +118,12 @@ export type IpData = {
   utc_offset?: string;
   asn?: string;
 };
+
+export type Memory = {
+    id: number;
+    title: string;
+    date: string;
+    category: string;
+    image: string;
+    story: string;
+};

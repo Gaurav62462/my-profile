@@ -1,6 +1,8 @@
 import { CustomChip, UnderLineText } from "@/constant/CommonFunction";
 import { PortfolioContext } from "@/context/PortfolioContext";
 import { useContext } from "react";
+import Reveal from "../ui/Reveal";
+import { motion } from "framer-motion";
 
 
 const Skills = () => {
@@ -8,35 +10,51 @@ const Skills = () => {
         const {skills, lang} = data || {}
     
     return (
-        <section id='skill' className="bg-[#f4fafd] mt-5 pl-2 pb-8">
-             <UnderLineText text="Skills" />
+        <section id='skill' className="mx-auto w-full max-w-6xl px-5 py-20 md:px-8 md:py-28">
+            <UnderLineText text="Skills" />
 
-            <div className="flex w-full flex-col md:flex-row">
-                <div className="md:w-[50%] w-full">
-                    <h2 className='text-[24px] font-[600] mb-5'>
-                    Languages & Frameworks
-                    </h2>
-                    {
-                        (lang || []).map((skill, index) => {
-                            return (
-                                <div key={index} className="mb-5">
-                                    <div className="flex justify-between">
-                                    <h3 className="uppercase">{skill.skillName}</h3>
+            <div className="grid gap-6 lg:grid-cols-2">
+                <Reveal className="glass rounded-3xl p-6 md:p-8">
+                    <h3 className='mb-7 text-xl font-semibold text-ink'>
+                        Languages &amp; Frameworks
+                    </h3>
+                    <div className="space-y-6">
+                        {
+                            (lang || []).map((skill, index) => {
+                                return (
+                                    <div key={index}>
+                                        <div className="mb-2 flex items-center justify-between text-sm">
+                                            <span className="font-semibold uppercase tracking-wide text-ink">{skill.skillName}</span>
+                                            <span className="font-mono text-muted">{skill.value}%</span>
+                                        </div>
+                                        <div
+                                            role="progressbar"
+                                            aria-label={skill.skillName}
+                                            aria-valuenow={skill.value}
+                                            aria-valuemin={0}
+                                            aria-valuemax={100}
+                                            className="h-2.5 overflow-hidden rounded-full bg-line"
+                                        >
+                                            <motion.div
+                                                initial={{ width: 0 }}
+                                                whileInView={{ width: `${skill.value}%` }}
+                                                viewport={{ once: true }}
+                                                transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: index * 0.08 }}
+                                                className="h-full rounded-full bg-gradient-to-r from-brand to-brand2"
+                                            />
+                                        </div>
                                     </div>
-                                    <progress className="w-[80%] [&::-webkit-progress-bar]:bg-[#dfe5e8] [&::-webkit-progress-value]:bg-blue_200 h-[10px] mr-3"
-                                         value={skill.value} max={100} />{skill.value}%
-                                </div>
+                                )
+                            })
+                        }
+                    </div>
+                </Reveal>
 
-                            )
-                        })
-                    }
-                </div>
-
-                <div className="md:w-[50%] w-full">
-                    <h2 className='text-[24px] font-[600] mb-5 '>
+                <Reveal delay={0.1} className="glass rounded-3xl p-6 md:p-8">
+                    <h3 className='mb-7 text-xl font-semibold text-ink'>
                         Technology
-                    </h2>
-                    <div className="flex flex-wrap gap-2">
+                    </h3>
+                    <div className="flex flex-wrap gap-2.5">
                         {
                             (skills || []).map((skill, index) => {
                                 return (
@@ -45,7 +63,7 @@ const Skills = () => {
                             })
                         }
                     </div>
-                </div>
+                </Reveal>
             </div>
         </section>
     )
